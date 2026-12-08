@@ -1,0 +1,57 @@
+# ============================================================
+# Geheimnisse – niemals committen
+# ============================================================
+.env
+!.env.example
+*.p8
+*.pub
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# ============================================================
+# Daten – öffentlich verfügbar, werden lokal erzeugt
+# ============================================================
+data/*
+!data/README.md
+
+# ============================================================
+# Pipeline
+# ============================================================
+# dbt
+pipeline/dbt/target/
+pipeline/dbt/dbt_packages/
+pipeline/dbt/logs/
+
+# Power BI (Projektdateien .pbip werden versioniert, lokale Caches nicht)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# ============================================================
+# Machine Learning
+# ============================================================
+machine_learning/models/*
+!machine_learning/models/README.md
+mlruns/
+*.pkl
+*.joblib
+
+# ============================================================
+# Python
+# ============================================================
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ============================================================
+# Betriebssystem und Editoren
+# ============================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
