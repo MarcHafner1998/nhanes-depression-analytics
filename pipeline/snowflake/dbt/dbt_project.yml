@@ -1,0 +1,33 @@
+# =============================================================================
+# dbt-Projekt NHANES
+# Drei Schichten:
+#   01_staging       Views: Datentypen, Fehlcodes -> NULL, einheitliche Namen
+#   02_intermediate  Views: Berechnungen je Thema (z. B. PHQ-9-Score)
+#   03_marts         Tabellen: Sternschema für Power BI
+# =============================================================================
+name: nhanes
+version: 1.0.0
+config-version: 2
+profile: nhanes
+
+model-paths:
+  - models
+analysis-paths:
+  - analyses
+test-paths:
+  - tests
+seed-paths:
+  - seeds
+macro-paths:
+  - macros
+snapshot-paths:
+  - snapshots
+
+models:
+  nhanes:
+    01_staging:
+      +materialized: view
+    02_intermediate:
+      +materialized: view
+    03_marts:
+      +materialized: table

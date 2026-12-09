@@ -1,0 +1,31 @@
+# =============================================================================
+# Quellen: RAW-Tabellen, geladen aus S3 durch NHANES_DB.ORCHESTRATION.LOAD_RAW
+# =============================================================================
+version: 2
+
+sources:
+  - name: nhanes_raw
+    database: NHANES_DB
+    schema: RAW
+    tables:
+      # Erhebungsdaten
+      - name: demographics
+        description: Demografische Angaben, eine Zeile je Person.
+      - name: medications
+        description: Verschreibungspflichtige Medikamente der letzten 30 Tage, eine Zeile je Person und Medikament.
+      - name: occupation
+        description: Beschäftigung und Beruf, eine Zeile je Person.
+      - name: questionnaire
+        description: Fragebogen (u. a. PHQ-9, Schlaf, Bewegung, Rauchen, Vorerkrankungen), eine Zeile je Person.
+      - name: response
+        description: Körpermaße, Blutdruck und Laborwerte, eine Zeile je Person.
+      - name: weights
+        description: Stichprobendesign und Gewichte, eine Zeile je Person.
+
+      # Nachschlagetabellen
+      - name: dictionary_drug_codes
+        description: Arzneimittel mit Klassifikation, eine Zeile je Arzneimittel.
+      - name: dictionary_categories
+        description: Bedeutung der Antwortcodes je Variable und Zyklus.
+      - name: dictionary_variables
+        description: Fragetext und Herkunftsdatei je Variable und Zyklus.

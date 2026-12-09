@@ -1,0 +1,23 @@
+# =============================================================================
+# Verbindung für dbt Projects on Snowflake
+# Account und Benutzer kommen aus der Snowflake-Sitzung, daher keine Zugangsdaten.
+#   dev   -> Schema DEV        (Entwicklung im Workspace)
+#   prod  -> Schema ANALYTICS  (wöchentlicher Task, Quelle für Power BI)
+# =============================================================================
+nhanes:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: NHANES_ROLE
+      warehouse: NHANES_WH
+      database: NHANES_DB
+      schema: DEV
+      threads: 8
+    prod:
+      type: snowflake
+      role: NHANES_ROLE
+      warehouse: NHANES_WH
+      database: NHANES_DB
+      schema: ANALYTICS
+      threads: 8
