@@ -1,0 +1,87 @@
+# =============================================================================
+# Intermediate: Beschreibungen und Tests
+# Tests für eindeutige und vorhandene Schlüssel sowie feste Kategorien.
+# =============================================================================
+version: 2
+
+models:
+
+  - name: int_population
+    description: Grundgesamtheit aller Auswertungen (18+, Zyklen 4-10, untersucht)
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: gewicht_phq
+        description: Untersuchungsgewicht / 7, für Hochrechnungen über alle 7 Zyklen
+        data_tests:
+          - not_null
+
+  - name: int_phq9_score
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: schweregrad
+        data_tests:
+          - accepted_values:
+              values: ['Minimal', 'Leicht', 'Mittel', 'Mittelschwer', 'Schwer', 'Unvollständig']
+
+  - name: int_sleep
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: schlafdauer_stunden
+        description: Stunden pro Nacht, 12 = 12 und mehr. Zyklen 9-10 an Arbeitstagen
+
+  - name: int_physical_activity
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: aktivitaetsniveau
+        data_tests:
+          - accepted_values:
+              values: ['Inaktiv', 'Unzureichend aktiv', 'Ausreichend aktiv']
+
+  - name: int_blood_pressure
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_antidepressants
+    description: Katalog der Antidepressiva (Multum-Unterklasse 249)
+    columns:
+      - name: arzneimittel_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_medication_use
+    columns:
+      - name: personen_id
+        data_tests:
+          - not_null
+      - name: grund_depression
+        description: TRUE bei ICD-10 F32 oder F33 als Einnahmegrund. Erst ab Zyklus 8, davor NULL
+
+  - name: int_social_status
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: int_health_profile
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
