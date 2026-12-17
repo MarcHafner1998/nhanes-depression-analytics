@@ -13,6 +13,7 @@ flowchart LR
     DBT --> ANA[(ANALYTICS<br/>Sternschema)]
     ANA --> PBI[Power BI]
     TASK[T_LOAD_RAW<br/>montags 06:00] -.-> LOAD
+    TASK2[T_DBT_BUILD<br/>danach] -.-> DBT
 ```
 
 ## Ausführungsreihenfolge
@@ -34,6 +35,7 @@ Alle Skripte lassen sich gefahrlos wiederholen: Bestehende Objekte und Daten ble
 | | | `03_raw_tables.sql` | 9 RAW-Tabellen, Spalten aus den CSV-Kopfzeilen |
 | | | `04_load_procedure.sql` | Prozedur `LOAD_RAW`: lädt alle Tabellen in einer Transaktion neu |
 | | | `05_task.sql` | Task `T_LOAD_RAW`: startet das Laden wöchentlich |
+| | | `06_dbt_task.sql` | Task `T_DBT_BUILD`: baut das Sternschema direkt nach dem Laden |
 
 ## Rollen
 
