@@ -23,7 +23,7 @@ Dieses Projekt untersucht das **PHQ-9-Depressionsscreening** der US-Gesundheitss
 
 > _Abbildung folgt._
 
-Die Pipeline läuft wöchentlich automatisch: Snowflake lädt die Daten aus S3, dbt baut das Sternschema neu auf und prüft es mit Tests. Power BI, Statistik und Machine Learning nutzen dieselbe Datenbasis.
+Die Pipeline läuft wöchentlich automatisch: Snowflake lädt die Daten aus S3, dbt baut das Sternschema neu auf und prüft es mit Tests. Power BI nutzt das Sternschema in Snowflake. Statistik und Machine Learning arbeiten direkt mit den reduzierten CSV-Dateien aus der Ingestion (`data/nhanes_reduced/`) und sind so ohne Snowflake-Zugang reproduzierbar.
 
 
 ## Projektstruktur

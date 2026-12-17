@@ -1,5 +1,5 @@
 # =============================================================================
-# Marts: Sternschema für Power BI, Statistik und Machine Learning
+# Marts: Sternschema für Power BI
 #   Fakten:      fct_phq9_screening (je Person), fct_medication (je Person und Medikament)
 #   Dimensionen: dim_person, dim_drug, dim_cycle
 # Tests: eindeutige Schlüssel und Beziehungen zwischen Fakten und Dimensionen.

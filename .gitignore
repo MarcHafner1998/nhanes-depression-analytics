@@ -28,6 +28,12 @@ pipeline/snowflake/dbt/logs/
 **/.pbi/cache.abf
 
 # ============================================================
+# Statistik
+# ============================================================
+# Analysedatensatz, wird von statistics/notebooks/01_datenaufbereitung.ipynb erzeugt
+statistics/data/
+
+# ============================================================
 # Machine Learning
 # ============================================================
 machine_learning/models/*
