@@ -19,9 +19,9 @@ data/*
 # Pipeline
 # ============================================================
 # dbt
-pipeline/dbt/target/
-pipeline/dbt/dbt_packages/
-pipeline/dbt/logs/
+pipeline/snowflake/dbt/target/
+pipeline/snowflake/dbt/dbt_packages/
+pipeline/snowflake/dbt/logs/
 
 # Power BI (Projektdateien .pbip werden versioniert, lokale Caches nicht)
 **/.pbi/localSettings.json
