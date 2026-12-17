@@ -4,6 +4,9 @@
 #   01_staging       Views: Datentypen, Fehlcodes -> NULL, einheitliche Namen
 #   02_intermediate  Views: Berechnungen je Thema (z. B. PHQ-9-Score)
 #   03_marts         Tabellen: Sternschema für Power BI
+#
+# persist_docs schreibt die Beschreibungen aus den .yml-Dateien als Kommentare
+# an Tabellen und Spalten in Snowflake.
 # =============================================================================
 name: nhanes
 version: 1.0.0
@@ -17,6 +20,9 @@ macro-paths:
 
 models:
   nhanes:
+    +persist_docs:
+      relation: true
+      columns: true
     01_staging:
       +materialized: view
     02_intermediate:
