@@ -1,0 +1,82 @@
+# =============================================================================
+# Marts: Sternschema für Power BI, Statistik und Machine Learning
+#   Fakten:      fct_phq9_screening (je Person), fct_medication (je Person und Medikament)
+#   Dimensionen: dim_person, dim_drug, dim_cycle
+# Tests: eindeutige Schlüssel und Beziehungen zwischen Fakten und Dimensionen.
+# =============================================================================
+version: 2
+
+models:
+
+  # Dimensionen ---------------------------------------------------------------
+
+  - name: dim_cycle
+    description: Erhebungszyklen 2005-2018 und welche Themen jeweils erhoben wurden
+    columns:
+      - name: erhebungszyklus
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_person
+    description: Merkmale je Person als Kategorien zum Filtern und Gruppieren
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+      - name: phq_schweregrad
+        description: Schweregrad nach PHQ-9-Score (Kroenke et al. 2001)
+        data_tests:
+          - accepted_values:
+              values: ['Minimal', 'Leicht', 'Mittel', 'Mittelschwer', 'Schwer', 'Unvollständig', 'Nicht erhoben']
+      - name: nimmt_antidepressiva
+        description: TRUE, wenn mindestens ein Antidepressivum in den letzten 30 Tagen eingenommen wurde
+
+  - name: dim_drug
+    description: Arzneimittelkatalog mit Klassen und Antidepressiva-Gruppen
+    columns:
+      - name: arzneimittel_id
+        data_tests:
+          - unique
+          - not_null
+
+  # Fakten --------------------------------------------------------------------
+
+  - name: fct_phq9_screening
+    description: PHQ-9-Ergebnis, Gewicht und Messwerte je Person
+    columns:
+      - name: personen_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              to: ref('dim_person')
+              field: personen_id
+      - name: erhebungszyklus
+        data_tests:
+          - relationships:
+              to: ref('dim_cycle')
+              field: erhebungszyklus
+      - name: gewicht_phq
+        description: Untersuchungsgewicht / 7 für Hochrechnungen über alle Zyklen
+      - name: depression_ja
+        description: 1 bei PHQ-9-Score ab 10, 0 darunter, NULL bei unvollständigem PHQ-9
+
+  - name: fct_medication
+    description: Eingenommene Medikamente je Person
+    columns:
+      - name: personen_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_person')
+              field: personen_id
+      - name: arzneimittel_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_drug')
+              field: arzneimittel_id
+              config:
+                severity: warn
