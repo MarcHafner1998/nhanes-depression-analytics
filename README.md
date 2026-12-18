@@ -8,7 +8,13 @@ Dieses Projekt untersucht das **PHQ-9-Depressionsscreening** der US-Gesundheitss
 
 ## Kernergebnisse
 
-> _Folgt nach Abschluss der Analysen._
+**Statistik** ([Details](statistics/)): Alle acht vorab festgelegten Hypothesen zeigen signifikante Unterschiede im PHQ-9-Score, die Effekte sind aber durchweg klein.
+
+- Am stärksten unterscheiden sich die Gruppen nach **Einkommen** (bis 2,3 Punkte), **Rauchen** (1,8 Punkte) und **Beschäftigung** (1,4 Punkte).
+- Ohne Erwerbstätigkeit ist eine Depression **mehr als doppelt so häufig** (10,7–12,5 % statt 5,0 %).
+- Das **Alter** spielt praktisch keine Rolle: Die Unterschiede sind signifikant, erklären aber nur 0,2 % der Unterschiede zwischen Personen.
+
+> _Ergebnisse aus Power BI und Machine Learning folgen._
 
 
 ## Fragestellungen
@@ -28,7 +34,25 @@ Die Pipeline läuft wöchentlich automatisch: Snowflake lädt die Daten aus S3, 
 
 ## Projektstruktur
 
-> _Projektstruktur folgt._
+```
+nhanes-depression-analytics/
+├── data/nhanes_reduced/       # reduzierte NHANES-CSV-Dateien (nicht im Git-Repo)
+├── pipeline/
+│   ├── ingestion/             # Download und Aufbereitung der NHANES-Daten
+│   ├── aws/                   # S3-Landing-Zone und IAM-Policies
+│   └── snowflake/             # Account-Setup, Raw-Layer und dbt-Projekt
+├── statistics/                # Hypothesentests zu Gruppenunterschieden im PHQ-9
+├── requirements.txt
+└── README.md
+```
+
+| Teilprojekt | Inhalt |
+|---|---|
+| [pipeline/ingestion](pipeline/ingestion/) | NHANES-Variablen von der CDC laden, zusammenführen und als CSV speichern |
+| [pipeline/aws](pipeline/aws/) | S3-Bucket als Landing-Zone, Zugriff für Snowflake über IAM-Rolle |
+| [pipeline/snowflake](pipeline/snowflake/) | Wöchentlicher Load aus S3, dbt-Modelle bis zum Sternschema |
+| [statistics](statistics/) | Gewichtete Hypothesentests H1–H8 mit Effektgrößen |
+
 
 
 ## Technologien
@@ -53,7 +77,19 @@ Die Pipeline läuft wöchentlich automatisch: Snowflake lädt die Daten aus S3, 
 
 
 ## Reproduzieren
-> _Anleitung folgt._
+
+**Statistik** (und später Machine Learning) laufen lokal und brauchen nur Python:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+
+python pipeline/ingestion/nhanes_download.py   # erzeugt data/nhanes_reduced/
+jupyter lab                                     # Notebooks in statistics/notebooks/ von 01 bis 03 ausführen
+```
+
+**Pipeline** (AWS, Snowflake, dbt): Die Einrichtung ist in den READMEs der jeweiligen Ordner beschrieben, beginnend mit [pipeline/aws](pipeline/aws/).
 
 
 ## Lizenz und Quellen
