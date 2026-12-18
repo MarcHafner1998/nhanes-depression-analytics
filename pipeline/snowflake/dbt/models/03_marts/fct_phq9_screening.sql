@@ -7,7 +7,6 @@
 --   depression_ja ist 0/1 (NULL bei unvollständigem PHQ-9), daher
 --   gewichteter Anteil = SUM(gewicht_phq * depression_ja) / SUM(gewicht_phq)
 --   über alle Zeilen mit phq_vollstaendig = TRUE.
--- psu und stichprobenschicht sind für Varianzschätzungen in Python gedacht.
 -- =============================================================================
 WITH population AS (
     SELECT *
