@@ -26,12 +26,24 @@ models:
           - unique
           - not_null
       - name: phq_schweregrad
-        description: Schweregrad nach PHQ-9-Score (Kroenke et al. 2001)
+        description: Symptomschwere nach PHQ-9-Score (Kroenke et al. 2001). Screening, keine Diagnose
         data_tests:
           - accepted_values:
               values: ['Minimal', 'Leicht', 'Mittel', 'Mittelschwer', 'Schwer', 'Unvollständig', 'Nicht erhoben']
       - name: nimmt_antidepressiva
         description: TRUE, wenn mindestens ein Antidepressivum in den letzten 30 Tagen eingenommen wurde
+      - name: klinisch_relevant
+        description: TRUE bei PHQ-9-Score ab 10 (klinisch relevante Symptomatik). Keine ärztliche Diagnose
+      - name: versorgung
+        description: Antidepressiva (letzte 30 Tage) und/oder Kontakt zu psychischer Fachkraft (letzte 12 Monate)
+        data_tests:
+          - accepted_values:
+              values: ['Keine', 'Nur Antidepressiva', 'Nur Fachkraft', 'Beides']
+      - name: chronische_erkrankungen_gruppe
+        description: Anzahl ärztlich diagnostizierter chronischer Erkrankungen, gruppiert
+        data_tests:
+          - accepted_values:
+              values: ['Keine', '1', '2', '3 und mehr']
 
   - name: dim_drug
     description: Arzneimittelkatalog mit Klassen und Antidepressiva-Gruppen
@@ -60,8 +72,8 @@ models:
               field: erhebungszyklus
       - name: gewicht_phq
         description: Untersuchungsgewicht / 7 für Hochrechnungen über alle Zyklen
-      - name: depression_ja
-        description: 1 bei PHQ-9-Score ab 10, 0 darunter, NULL bei unvollständigem PHQ-9
+      - name: klinisch_relevant_ja
+        description: 1 bei PHQ-9-Score ab 10 (klinisch relevante Symptomatik), 0 darunter, NULL bei unvollständigem PHQ-9
 
   - name: fct_medication
     description: Eingenommene Medikamente je Person

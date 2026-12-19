@@ -7,7 +7,8 @@
 --   Score        Summe der 9 Fragen (0-27), nur wenn ALLE 9 gültig beantwortet sind
 --   Schweregrad  nach Kroenke et al. (2001): 0-4 minimal, 5-9 leicht,
 --                10-14 mittel, 15-19 mittelschwer, 20-27 schwer
---   Depressive Symptome  Score ab 10 (üblicher Schwellenwert für ein positives Screening)
+--   Klinisch relevant    Score ab 10 (üblicher Schwellenwert für ein positives Screening).
+--                        Der PHQ-9 ist ein Screening und KEINE ärztliche Diagnose.
 --   phq_beeintraechtigung_alltag ist eine Zusatzfrage und zählt NICHT zum Score
 -- =============================================================================
 WITH fragebogen AS (
@@ -67,7 +68,7 @@ SELECT
         WHEN phq_score <= 19   THEN 4
         ELSE 5
     END                                     AS schweregrad_sortierung,
-    phq_score >= 10                         AS depressive_symptome,
+    phq_score >= 10                         AS klinisch_relevant,
     phq_suizidgedanken > 0                  AS suizidgedanken,
     phq_beeintraechtigung_alltag,
 

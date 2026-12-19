@@ -5,8 +5,12 @@
 --
 -- Enthält nur Kategorien (Text + Sortierspalte für Power BI), keine Messwerte.
 -- Messwerte stehen in fct_phq9_screening.
--- PHQ-Schweregrad und Antidepressiva stehen bewusst hier: So filtern sie in
+-- Symptomschwere und Versorgung stehen bewusst hier: So filtern sie in
 -- Power BI auch fct_medication, ohne bidirektionale Beziehungen.
+--
+-- Versorgung kombiniert zwei Zeiträume:
+--   Antidepressiva     Einnahme in den letzten 30 Tagen
+--   Fachkraft          Kontakt zu einer psychischen Fachkraft in den letzten 12 Monaten
 -- =============================================================================
 WITH population AS (
     SELECT personen_id, erhebungszyklus
@@ -98,13 +102,34 @@ SELECT
     h.diabetes_diagnose,
     h.bluthochdruck_diagnose,
     h.anzahl_chronische_erkrankungen,
+    CASE
+        WHEN h.anzahl_chronische_erkrankungen = 0 THEN 'Keine'
+        WHEN h.anzahl_chronische_erkrankungen = 1 THEN '1'
+        WHEN h.anzahl_chronische_erkrankungen = 2 THEN '2'
+        ELSE '3 und mehr'
+    END                                                     AS chronische_erkrankungen_gruppe,
+    LEAST(h.anzahl_chronische_erkrankungen, 3)              AS chronische_erkrankungen_gruppe_sortierung,
 
-    -- Psychische Gesundheit
+    -- Psychische Gesundheit (PHQ-9 ist ein Screening, keine Diagnose)
     COALESCE(phq.schweregrad, 'Nicht erhoben')              AS phq_schweregrad,
     COALESCE(phq.schweregrad_sortierung, 7)                 AS phq_schweregrad_sortierung,
-    phq.depressive_symptome,
+    phq.klinisch_relevant,
+
+    -- Versorgung
     ad.personen_id IS NOT NULL                              AS nimmt_antidepressiva,
-    v.kontakt_psych_fachkraft
+    v.kontakt_psych_fachkraft,
+    CASE
+        WHEN ad.personen_id IS NOT NULL AND v.kontakt_psych_fachkraft THEN 'Beides'
+        WHEN ad.personen_id IS NOT NULL                              THEN 'Nur Antidepressiva'
+        WHEN v.kontakt_psych_fachkraft                               THEN 'Nur Fachkraft'
+        ELSE 'Keine'
+    END                                                     AS versorgung,
+    CASE
+        WHEN ad.personen_id IS NOT NULL AND v.kontakt_psych_fachkraft THEN 4
+        WHEN ad.personen_id IS NOT NULL                              THEN 2
+        WHEN v.kontakt_psych_fachkraft                               THEN 3
+        ELSE 1
+    END                                                     AS versorgung_sortierung
 
 FROM population p
 LEFT JOIN demografie d                          ON p.personen_id = d.personen_id

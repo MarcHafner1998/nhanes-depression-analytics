@@ -4,10 +4,12 @@
 -- Eine Zeile je Person; Kategorien zum Filtern stehen in dim_person.
 --
 -- Für gewichtete Anteile in Power BI:
---   depression_ja ist 0/1 (NULL bei unvollständigem PHQ-9), daher
---   gewichteter Anteil = SUM(gewicht_phq * depression_ja) / SUM(gewicht_phq)
+--   klinisch_relevant_ja ist 0/1 (NULL bei unvollständigem PHQ-9), daher
+--   gewichteter Anteil = SUM(gewicht_phq * klinisch_relevant_ja) / SUM(gewicht_phq)
 --   über alle Zeilen mit phq_vollstaendig = TRUE.
+-- PHQ-9 ab 10 = klinisch relevante Symptomatik, keine ärztliche Diagnose.
 -- =============================================================================
+
 WITH population AS (
     SELECT *
     FROM {{ ref('int_population') }}
@@ -36,7 +38,7 @@ SELECT
     -- PHQ-9
     phq.phq_score,
     COALESCE(phq.phq_vollstaendig, FALSE)                                   AS phq_vollstaendig,
-    IFF(phq.phq_score IS NULL, NULL, IFF(phq.phq_score >= 10, 1, 0))        AS depression_ja,
+    IFF(phq.phq_score IS NULL, NULL, IFF(phq.phq_score >= 10, 1, 0))       AS klinisch_relevant_ja,
     IFF(phq.phq_score IS NULL, NULL, IFF(phq.suizidgedanken, 1, 0))         AS suizidgedanken_ja,
     phq.phq_beeintraechtigung_alltag,
     phq.phq_interessenverlust,
