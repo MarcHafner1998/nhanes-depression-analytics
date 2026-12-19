@@ -1,0 +1,473 @@
+table FCT_Screening
+	isHidden
+	lineageTag: 63a765ed-8d62-4297-b166-85456b71aaf1
+
+	column PERSONEN_ID
+		dataType: double
+		isHidden
+		lineageTag: 79339d6e-3498-4b52-9682-f1466df0d218
+		summarizeBy: none
+		sourceColumn: PERSONEN_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ERHEBUNGSZYKLUS
+		dataType: double
+		isHidden
+		lineageTag: 176b0328-c6f9-4caf-9d7f-ce9478fd9efb
+		summarizeBy: none
+		sourceColumn: ERHEBUNGSZYKLUS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GEWICHT_PHQ
+		dataType: double
+		isHidden
+		lineageTag: e137ec5c-18d8-417f-8a5a-ef2680e207ac
+		summarizeBy: sum
+		sourceColumn: GEWICHT_PHQ
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PSU
+		dataType: double
+		isHidden
+		lineageTag: 0afbfd4e-5525-4414-baa1-b3b1e81c0568
+		summarizeBy: sum
+		sourceColumn: PSU
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column STICHPROBENSCHICHT
+		dataType: double
+		isHidden
+		lineageTag: 33e4d47f-2dee-48a7-815b-06c43cacee5d
+		summarizeBy: sum
+		sourceColumn: STICHPROBENSCHICHT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_SCORE
+		dataType: double
+		isHidden
+		lineageTag: 6de25b20-fced-4432-9d2d-5fd5e10b6fea
+		summarizeBy: sum
+		sourceColumn: PHQ_SCORE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_VOLLSTAENDIG
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de278728-9b79-44e0-afe0-0191fac533f3
+		summarizeBy: none
+		sourceColumn: PHQ_VOLLSTAENDIG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SUIZIDGEDANKEN_JA
+		dataType: double
+		isHidden
+		lineageTag: 18377b57-deb1-4b1a-8cc0-09687e634ca1
+		summarizeBy: sum
+		sourceColumn: SUIZIDGEDANKEN_JA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_BEEINTRAECHTIGUNG_ALLTAG
+		dataType: double
+		isHidden
+		lineageTag: c50fa0f6-1aae-4a73-b230-cb05fc7a90f2
+		summarizeBy: sum
+		sourceColumn: PHQ_BEEINTRAECHTIGUNG_ALLTAG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_INTERESSENVERLUST
+		dataType: double
+		isHidden
+		lineageTag: 164a8cec-4084-45f3-b819-494b65591c3c
+		summarizeBy: sum
+		sourceColumn: PHQ_INTERESSENVERLUST
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_NIEDERGESCHLAGENHEIT
+		dataType: double
+		isHidden
+		lineageTag: c2e63fb0-3979-4051-8ec4-7ab6254bb6f4
+		summarizeBy: sum
+		sourceColumn: PHQ_NIEDERGESCHLAGENHEIT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_SCHLAFPROBLEME
+		dataType: double
+		isHidden
+		lineageTag: d291231e-e166-42db-8992-84b16e8c28f8
+		summarizeBy: sum
+		sourceColumn: PHQ_SCHLAFPROBLEME
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_MUEDIGKEIT
+		dataType: double
+		isHidden
+		lineageTag: 1d6a4544-7eed-465a-813c-911266305f2f
+		summarizeBy: sum
+		sourceColumn: PHQ_MUEDIGKEIT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_APPETIT
+		dataType: double
+		isHidden
+		lineageTag: b5849bba-ca87-4435-ad45-f7157c2a9df8
+		summarizeBy: sum
+		sourceColumn: PHQ_APPETIT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_NEGATIVE_SELBSTWAHRNEHMUNG
+		dataType: double
+		isHidden
+		lineageTag: 28d2ec27-8316-405e-baea-8ac567fb1937
+		summarizeBy: sum
+		sourceColumn: PHQ_NEGATIVE_SELBSTWAHRNEHMUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_KONZENTRATION
+		dataType: double
+		isHidden
+		lineageTag: bb959798-8726-4800-becd-c987e07c4882
+		summarizeBy: sum
+		sourceColumn: PHQ_KONZENTRATION
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_PSYCHOMOTORIK
+		dataType: double
+		isHidden
+		lineageTag: f430cd17-d3c7-4ee9-8f57-1d6a3d3f7fee
+		summarizeBy: sum
+		sourceColumn: PHQ_PSYCHOMOTORIK
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PHQ_SUIZIDGEDANKEN
+		dataType: double
+		isHidden
+		lineageTag: 3e6715eb-eca2-49e5-b71e-1183e776615a
+		summarizeBy: sum
+		sourceColumn: PHQ_SUIZIDGEDANKEN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SCHLAFDAUER_STUNDEN
+		dataType: double
+		isHidden
+		lineageTag: 00d8405b-af96-4418-9dc6-14f5f4022cfa
+		summarizeBy: sum
+		sourceColumn: SCHLAFDAUER_STUNDEN
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AKTIVITAET_MINUTEN_WOCHE
+		dataType: double
+		isHidden
+		lineageTag: ea41de6a-da12-47ac-9e10-c478c3c65eec
+		summarizeBy: sum
+		sourceColumn: AKTIVITAET_MINUTEN_WOCHE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SITZEN_MINUTEN_PRO_TAG
+		dataType: double
+		isHidden
+		lineageTag: 7dd494fa-db79-47f7-980f-57e436c899a7
+		summarizeBy: sum
+		sourceColumn: SITZEN_MINUTEN_PRO_TAG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BMI
+		dataType: double
+		isHidden
+		lineageTag: 9fb2f39f-bd8e-4737-9333-915674107a52
+		summarizeBy: sum
+		sourceColumn: BMI
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BAUCHUMFANG_CM
+		dataType: double
+		isHidden
+		lineageTag: f7edca01-0065-4e8d-b418-2a1c482119ce
+		summarizeBy: sum
+		sourceColumn: BAUCHUMFANG_CM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BLUTDRUCK_SYS
+		dataType: double
+		isHidden
+		lineageTag: 47f50b41-d603-4e9f-b7b8-9a01e3b44c8e
+		summarizeBy: sum
+		sourceColumn: BLUTDRUCK_SYS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BLUTDRUCK_DIA
+		dataType: double
+		isHidden
+		lineageTag: fb0ff31f-e0c0-4eb2-903b-094b20bc7943
+		summarizeBy: sum
+		sourceColumn: BLUTDRUCK_DIA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HBA1C
+		dataType: double
+		isHidden
+		lineageTag: 60be5857-979a-4c64-aeb6-be5df9cc9243
+		summarizeBy: sum
+		sourceColumn: HBA1C
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CHOLESTERIN_GESAMT
+		dataType: double
+		isHidden
+		lineageTag: 3b748ec8-2f83-4db2-84c5-a63a8d267fbd
+		summarizeBy: sum
+		sourceColumn: CHOLESTERIN_GESAMT
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CHOLESTERIN_HDL
+		dataType: double
+		isHidden
+		lineageTag: 03742a83-8040-478e-92f8-9a70b86ae89f
+		summarizeBy: sum
+		sourceColumn: CHOLESTERIN_HDL
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CRP
+		dataType: double
+		isHidden
+		lineageTag: 481f3d87-180f-4258-91c5-32d73c19ffd7
+		summarizeBy: sum
+		sourceColumn: CRP
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CRP_HOCHSENSITIV
+		dataType: double
+		isHidden
+		lineageTag: 56034283-4472-47e2-a644-931698082558
+		summarizeBy: sum
+		sourceColumn: CRP_HOCHSENSITIV
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VITAMIN_D
+		dataType: double
+		isHidden
+		lineageTag: 55ee692d-3e63-4357-aae0-d9bcee0c7efa
+		summarizeBy: sum
+		sourceColumn: VITAMIN_D
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TSH
+		dataType: double
+		isHidden
+		lineageTag: fe264b79-3293-4c0c-8749-1a8728c49936
+		summarizeBy: sum
+		sourceColumn: TSH
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ZIGARETTEN_PRO_TAG
+		dataType: double
+		isHidden
+		lineageTag: 86578989-de9c-4c0a-9cf6-a5cf3a5e7c91
+		summarizeBy: sum
+		sourceColumn: ZIGARETTEN_PRO_TAG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DRINKS_PRO_TRINKTAG
+		dataType: double
+		isHidden
+		lineageTag: 963f2156-b395-4448-a8b3-8ca334cad250
+		summarizeBy: sum
+		sourceColumn: DRINKS_PRO_TRINKTAG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column KLINISCH_RELEVANT_JA
+		dataType: double
+		isHidden
+		lineageTag: 4ad34764-d331-46b7-815f-562946229c36
+		summarizeBy: sum
+		sourceColumn: KLINISCH_RELEVANT_JA
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FCT_Screening = m
+		mode: import
+		source =
+				let
+				    Quelle = Snowflake.Databases("gacpigd-jm34590.snowflakecomputing.com","NHANES_WH",[Implementation="2.0", Role="NHANES_REPORT"]),
+				    NHANES_DB_Database = Quelle{[Name="NHANES_DB",Kind="Database"]}[Data],
+				    ANALYTICS_Schema = NHANES_DB_Database{[Name="ANALYTICS",Kind="Schema"]}[Data],
+				    FCT_PHQ9_SCREENING_Table = ANALYTICS_Schema{[Name="FCT_PHQ9_SCREENING",Kind="Table"]}[Data]
+				in
+				    FCT_PHQ9_SCREENING_Table
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

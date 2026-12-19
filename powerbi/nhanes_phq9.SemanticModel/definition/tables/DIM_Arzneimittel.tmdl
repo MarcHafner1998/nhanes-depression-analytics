@@ -1,0 +1,85 @@
+table DIM_Arzneimittel
+	lineageTag: 8af1835e-6372-4f94-a28f-6493ec7d936c
+
+	column ARZNEIMITTEL_ID
+		dataType: string
+		isHidden
+		lineageTag: 96d10d97-e16f-4632-be2c-264a0b2782f8
+		summarizeBy: none
+		sourceColumn: ARZNEIMITTEL_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Arzneimittel
+		dataType: string
+		lineageTag: 844596cc-3e09-432a-a9a9-b81ab27e9c91
+		summarizeBy: none
+		sourceColumn: Arzneimittel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Kombinationspräparat
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 10299763-217c-46ff-9d00-01cccc3f477a
+		summarizeBy: none
+		sourceColumn: Kombinationspräparat
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hauptklasse
+		dataType: string
+		lineageTag: e96d46ad-fb78-4c5c-9016-1bcbe77e135b
+		summarizeBy: none
+		sourceColumn: Hauptklasse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unterklasse
+		dataType: string
+		lineageTag: e9c04f10-3386-429d-af84-c018fdab927d
+		summarizeBy: none
+		sourceColumn: Unterklasse
+
+		annotation SummarizationSetBy = Automatic
+
+	column Antidepressivum
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e777af5a-d47a-44f0-8a3b-89c152bb65b6
+		summarizeBy: none
+		sourceColumn: Antidepressivum
+
+		annotation SummarizationSetBy = Automatic
+
+	column Wirkstoffgruppe
+		dataType: string
+		lineageTag: 525291a4-318a-448b-aff2-6d3ce97e0cdd
+		summarizeBy: none
+		sourceColumn: Wirkstoffgruppe
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DIM_Arzneimittel = m
+		mode: import
+		source =
+				let
+				    Quelle = Snowflake.Databases("gacpigd-jm34590.snowflakecomputing.com","NHANES_WH",[Implementation="2.0", Role="NHANES_REPORT"]),
+				    NHANES_DB_Database = Quelle{[Name="NHANES_DB",Kind="Database"]}[Data],
+				    ANALYTICS_Schema = NHANES_DB_Database{[Name="ANALYTICS",Kind="Schema"]}[Data],
+				    DIM_DRUG_Table = ANALYTICS_Schema{[Name="DIM_DRUG",Kind="Table"]}[Data],
+				    Umbenannt = Table.RenameColumns(DIM_DRUG_Table, {
+				        {"ARZNEIMITTEL_NAME", "Arzneimittel"},
+				        {"HAUPTKLASSE", "Hauptklasse"},
+				        {"UNTERKLASSE", "Unterklasse"},
+				        {"MEHRERE_WIRKSTOFFE", "Kombinationspräparat"},
+				        {"IST_ANTIDEPRESSIVUM", "Antidepressivum"},
+				        {"ANTIDEPRESSIVA_GRUPPE", "Wirkstoffgruppe"}
+				    })
+				in
+				    Umbenannt
+
+	annotation PBI_ResultType = Table
+

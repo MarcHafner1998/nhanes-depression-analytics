@@ -1,0 +1,104 @@
+table FCT_Medikation
+	isHidden
+	lineageTag: bb2c05ad-4d82-47fb-bed5-86191cd2c1bd
+
+	column PERSONEN_ID
+		dataType: double
+		isHidden
+		lineageTag: 856dc9dd-471d-4093-9b4f-08ebaa891cf3
+		summarizeBy: none
+		sourceColumn: PERSONEN_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ERHEBUNGSZYKLUS
+		dataType: double
+		isHidden
+		lineageTag: 03545f80-224f-47b8-880e-4603fecf8470
+		summarizeBy: none
+		sourceColumn: ERHEBUNGSZYKLUS
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ARZNEIMITTEL_ID
+		dataType: string
+		isHidden
+		lineageTag: c8d4e27f-a6a4-48fc-bc33-8477d881f2df
+		summarizeBy: none
+		sourceColumn: ARZNEIMITTEL_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EINNAHMEDAUER_TAGE
+		dataType: double
+		isHidden
+		lineageTag: d3b19ac2-7501-4dc2-a991-7fb48c37212f
+		summarizeBy: sum
+		sourceColumn: EINNAHMEDAUER_TAGE
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IST_ANTIDEPRESSIVUM
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e382f21a-f0df-4b97-8192-6ab33fdde147
+		summarizeBy: none
+		sourceColumn: IST_ANTIDEPRESSIVUM
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUND_DEPRESSION
+		dataType: boolean
+		isHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67308d3c-5a7c-461e-847b-ac9f91af0670
+		summarizeBy: none
+		sourceColumn: GRUND_DEPRESSION
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column GRUND_ICD10_1
+		dataType: string
+		isHidden
+		lineageTag: 1569bc25-3474-4889-bfbb-52fb788ba1a9
+		summarizeBy: none
+		sourceColumn: GRUND_ICD10_1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FCT_Medikation = m
+		mode: import
+		source =
+				let
+				    Quelle = Snowflake.Databases("gacpigd-jm34590.snowflakecomputing.com","NHANES_WH",[Implementation="2.0", Role="NHANES_REPORT"]),
+				    NHANES_DB_Database = Quelle{[Name="NHANES_DB",Kind="Database"]}[Data],
+				    ANALYTICS_Schema = NHANES_DB_Database{[Name="ANALYTICS",Kind="Schema"]}[Data],
+				    FCT_MEDICATION_Table = ANALYTICS_Schema{[Name="FCT_MEDICATION",Kind="Table"]}[Data]
+				in
+				    FCT_MEDICATION_Table
+
+	changedProperty = IsHidden
+
+	annotation PBI_ResultType = Table
+

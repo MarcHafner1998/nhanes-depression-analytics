@@ -1,0 +1,502 @@
+table DIM_Person
+	lineageTag: 5bc3ff2c-3696-43f7-9a1d-4c0f2b33a2ad
+
+	column PERSONEN_ID
+		dataType: double
+		isHidden
+		lineageTag: a0410843-a104-4b1c-ac5d-b2609028bed2
+		summarizeBy: none
+		sourceColumn: PERSONEN_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Geschlecht
+		dataType: string
+		lineageTag: d8ada9bd-a39c-4bbf-876d-b3b8527cb08e
+		summarizeBy: none
+		sourceColumn: Geschlecht
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Alter (Jahre)'
+		dataType: double
+		lineageTag: 5c2f0c32-2971-478b-ae9c-a83bf31baba8
+		summarizeBy: sum
+		sourceColumn: Alter (Jahre)
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Altersgruppe
+		dataType: string
+		lineageTag: 478fc291-61a8-437a-8809-78d6511c8c85
+		summarizeBy: none
+		sourceColumn: Altersgruppe
+		sortByColumn: ALTERSGRUPPE_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ALTERSGRUPPE_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 27cbecdb-d080-42c9-9fbe-98ddcfbbe410
+		summarizeBy: sum
+		sourceColumn: ALTERSGRUPPE_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Ethnische Gruppe'
+		dataType: string
+		lineageTag: 4e270261-d3c2-4de2-b703-da6e1012decf
+		summarizeBy: none
+		sourceColumn: Ethnische Gruppe
+		sortByColumn: ETHNISCHE_GRUPPE_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column ETHNISCHE_GRUPPE_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 90efc87c-8309-40dd-9959-201f1045ddee
+		summarizeBy: sum
+		sourceColumn: ETHNISCHE_GRUPPE_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Familienstand
+		dataType: string
+		lineageTag: ce770ebc-5ffd-40d8-89f0-1c6fe405b32d
+		summarizeBy: none
+		sourceColumn: Familienstand
+		sortByColumn: FAMILIENSTAND_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column FAMILIENSTAND_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: ac7a0556-96a9-458e-b3a2-a3462a2bee75
+		summarizeBy: sum
+		sourceColumn: FAMILIENSTAND_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Bildung
+		dataType: string
+		lineageTag: c943c3a0-55ef-435a-a6ca-04ed3f2105bf
+		summarizeBy: none
+		sourceColumn: Bildung
+		sortByColumn: BILDUNG_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column BILDUNG_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: dde2d25c-82b7-4d5e-b674-867a96d2a3fe
+		summarizeBy: sum
+		sourceColumn: BILDUNG_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Einkommensgruppe
+		dataType: string
+		lineageTag: 3e43d14a-fc65-4107-9106-2b6814708da8
+		summarizeBy: none
+		sourceColumn: Einkommensgruppe
+		sortByColumn: EINKOMMENSGRUPPE_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column EINKOMMENSGRUPPE_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 28e71594-d0b1-4a00-a4fd-4e4948642ab0
+		summarizeBy: sum
+		sourceColumn: EINKOMMENSGRUPPE_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Beschäftigungsstatus
+		dataType: string
+		lineageTag: e3eec4cd-a811-4bf3-8988-620de1bfa8e1
+		summarizeBy: none
+		sourceColumn: Beschäftigungsstatus
+		sortByColumn: BESCHAEFTIGUNGSSTATUS_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column BESCHAEFTIGUNGSSTATUS_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: a2338eff-0fe8-4e79-8ca7-f42a1de7224c
+		summarizeBy: sum
+		sourceColumn: BESCHAEFTIGUNGSSTATUS_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Erwerbstätig
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6024022c-7670-4a18-a7b8-10311e716e8c
+		summarizeBy: none
+		sourceColumn: Erwerbstätig
+
+		annotation SummarizationSetBy = Automatic
+
+	column Krankenversichert
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7f34d85b-ce0c-4a85-94b9-9ec71c131414
+		summarizeBy: none
+		sourceColumn: Krankenversichert
+
+		annotation SummarizationSetBy = Automatic
+
+	column Raucherstatus
+		dataType: string
+		lineageTag: 54a7b275-168c-4cc8-8192-4a5fbe3e1b34
+		summarizeBy: none
+		sourceColumn: Raucherstatus
+		sortByColumn: RAUCHERSTATUS_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAUCHERSTATUS_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 47b25916-2249-4a21-874b-b989f0b30ad8
+		summarizeBy: sum
+		sourceColumn: RAUCHERSTATUS_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Aktivitätsniveau
+		dataType: string
+		lineageTag: baf15483-819c-43f7-a355-eb7e29f39724
+		summarizeBy: none
+		sourceColumn: Aktivitätsniveau
+		sortByColumn: AKTIVITAETSNIVEAU_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column AKTIVITAETSNIVEAU_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: badd7165-3592-4ce2-9669-df76a2c762a6
+		summarizeBy: sum
+		sourceColumn: AKTIVITAETSNIVEAU_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'WHO-Aktivitätsempfehlung erfüllt'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f782fce3-7cc3-492a-bd85-2f651c27cb1e
+		summarizeBy: none
+		sourceColumn: WHO-Aktivitätsempfehlung erfüllt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Schlafdauer
+		dataType: string
+		lineageTag: 23df503d-cccf-40f6-ab85-66581fb6d68b
+		summarizeBy: none
+		sourceColumn: Schlafdauer
+		sortByColumn: SCHLAFDAUER_GRUPPE_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column SCHLAFDAUER_GRUPPE_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 0d799234-7aa7-48a3-8da9-0bae514658ec
+		summarizeBy: sum
+		sourceColumn: SCHLAFDAUER_GRUPPE_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Gesundheitszustand
+		dataType: string
+		lineageTag: 3f00b361-cb39-4352-b2de-3efff6677efb
+		summarizeBy: none
+		sourceColumn: Gesundheitszustand
+		sortByColumn: GESUNDHEITSZUSTAND_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column GESUNDHEITSZUSTAND_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 8588057c-c88b-4c49-80e7-c5c4467fb236
+		summarizeBy: sum
+		sourceColumn: GESUNDHEITSZUSTAND_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BMI-Kategorie
+		dataType: string
+		lineageTag: e9db25f3-8f7b-4612-afbb-39d08d4dd611
+		summarizeBy: none
+		sourceColumn: BMI-Kategorie
+		sortByColumn: BMI_KATEGORIE_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column BMI_KATEGORIE_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: bb3ec463-9674-49ca-a750-4958847586d9
+		summarizeBy: sum
+		sourceColumn: BMI_KATEGORIE_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Blutdruck erhöht (gemessen)'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1e23abbe-c834-4f7a-8de2-43660278688d
+		summarizeBy: none
+		sourceColumn: Blutdruck erhöht (gemessen)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Diabetes (Diagnose)'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a4167d7f-50bd-412c-9cdb-09b768759855
+		summarizeBy: none
+		sourceColumn: Diabetes (Diagnose)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bluthochdruck (Diagnose)'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 855fa9e9-c0b2-47f7-af58-72bb79bc96f7
+		summarizeBy: none
+		sourceColumn: Bluthochdruck (Diagnose)
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Anzahl chronische Erkrankungen'
+		dataType: double
+		lineageTag: 187ea56d-3dd9-4f15-b986-7568f7d72b8e
+		summarizeBy: sum
+		sourceColumn: Anzahl chronische Erkrankungen
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Symptomschwere (PHQ-9)'
+		dataType: string
+		lineageTag: f094f60c-a79f-44a7-bb1e-a356f56d2639
+		summarizeBy: none
+		sourceColumn: Symptomschwere (PHQ-9)
+		sortByColumn: PHQ_SCHWEREGRAD_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column PHQ_SCHWEREGRAD_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 0a9fc0ab-431c-4a9f-8689-9f07f9c5fa2c
+		summarizeBy: sum
+		sourceColumn: PHQ_SCHWEREGRAD_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Nimmt Antidepressiva'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 922e497b-547b-4ed1-b9c4-b4f814f089ef
+		summarizeBy: none
+		sourceColumn: Nimmt Antidepressiva
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Kontakt psychische Fachkraft'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e8043ed-2f8e-49eb-b364-cdf28f1dc399
+		summarizeBy: none
+		sourceColumn: Kontakt psychische Fachkraft
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Chronische Erkrankungen'
+		dataType: string
+		lineageTag: 7cb0dc64-759d-46e1-911b-9cca26553237
+		summarizeBy: none
+		sourceColumn: Chronische Erkrankungen
+		sortByColumn: CHRONISCHE_ERKRANKUNGEN_GRUPPE_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column CHRONISCHE_ERKRANKUNGEN_GRUPPE_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 8596bdd4-710a-4def-a5e7-b2a08fde29bb
+		summarizeBy: sum
+		sourceColumn: CHRONISCHE_ERKRANKUNGEN_GRUPPE_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Klinisch relevante Symptomatik'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 30618c3d-87cd-4fc3-b928-63e8117abb5c
+		summarizeBy: none
+		sourceColumn: Klinisch relevante Symptomatik
+
+		annotation SummarizationSetBy = Automatic
+
+	column Versorgung
+		dataType: string
+		lineageTag: d6273e86-6c66-4897-b582-def735cca8c7
+		summarizeBy: none
+		sourceColumn: Versorgung
+		sortByColumn: VERSORGUNG_SORTIERUNG
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column VERSORGUNG_SORTIERUNG
+		dataType: double
+		isHidden
+		lineageTag: 0a75ea44-0d55-449e-8cd2-9cf70fdfb6ce
+		summarizeBy: sum
+		sourceColumn: VERSORGUNG_SORTIERUNG
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DIM_Person = m
+		mode: import
+		source =
+				let
+				    Quelle = Snowflake.Databases("gacpigd-jm34590.snowflakecomputing.com","NHANES_WH",[Implementation="2.0", Role="NHANES_REPORT"]),
+				    NHANES_DB_Database = Quelle{[Name="NHANES_DB",Kind="Database"]}[Data],
+				    ANALYTICS_Schema = NHANES_DB_Database{[Name="ANALYTICS",Kind="Schema"]}[Data],
+				    DIM_PERSON_Table = ANALYTICS_Schema{[Name="DIM_PERSON",Kind="Table"]}[Data],
+				    Umbenannt = Table.RenameColumns(DIM_PERSON_Table, {
+				        {"GESCHLECHT", "Geschlecht"},
+				        {"ALTER_JAHRE", "Alter (Jahre)"},
+				        {"ALTERSGRUPPE", "Altersgruppe"},
+				        {"ETHNISCHE_GRUPPE", "Ethnische Gruppe"},
+				        {"FAMILIENSTAND", "Familienstand"},
+				        {"BILDUNG", "Bildung"},
+				        {"EINKOMMENSGRUPPE", "Einkommensgruppe"},
+				        {"BESCHAEFTIGUNGSSTATUS", "Beschäftigungsstatus"},
+				        {"ERWERBSTAETIG", "Erwerbstätig"},
+				        {"KRANKENVERSICHERT", "Krankenversichert"},
+				        {"RAUCHERSTATUS", "Raucherstatus"},
+				        {"AKTIVITAETSNIVEAU", "Aktivitätsniveau"},
+				        {"WHO_EMPFEHLUNG_ERFUELLT", "WHO-Aktivitätsempfehlung erfüllt"},
+				        {"SCHLAFDAUER_GRUPPE", "Schlafdauer"},
+				        {"GESUNDHEITSZUSTAND", "Gesundheitszustand"},
+				        {"BMI_KATEGORIE", "BMI-Kategorie"},
+				        {"BLUTDRUCK_ERHOEHT", "Blutdruck erhöht (gemessen)"},
+				        {"DIABETES_DIAGNOSE", "Diabetes (Diagnose)"},
+				        {"BLUTHOCHDRUCK_DIAGNOSE", "Bluthochdruck (Diagnose)"},
+				        {"ANZAHL_CHRONISCHE_ERKRANKUNGEN", "Anzahl chronische Erkrankungen"},
+				        {"CHRONISCHE_ERKRANKUNGEN_GRUPPE", "Chronische Erkrankungen"},
+				        {"PHQ_SCHWEREGRAD", "Symptomschwere (PHQ-9)"},
+				        {"KLINISCH_RELEVANT", "Klinisch relevante Symptomatik"},
+				        {"NIMMT_ANTIDEPRESSIVA", "Nimmt Antidepressiva"},
+				        {"KONTAKT_PSYCH_FACHKRAFT", "Kontakt psychische Fachkraft"},
+				        {"VERSORGUNG", "Versorgung"}
+				    })
+				in
+				    Umbenannt
+
+	annotation PBI_ResultType = Table
+

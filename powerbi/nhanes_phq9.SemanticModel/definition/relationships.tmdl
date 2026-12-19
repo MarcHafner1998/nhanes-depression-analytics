@@ -1,0 +1,20 @@
+relationship 316ec816-84bc-bfda-a5fa-eddf5d96648f
+	fromColumn: FCT_Screening.PERSONEN_ID
+	toColumn: DIM_Person.PERSONEN_ID
+
+relationship 92410a89-7f7b-3c93-24e7-4c9959dd884d
+	fromColumn: FCT_Screening.ERHEBUNGSZYKLUS
+	toColumn: DIM_Zeitraum.ERHEBUNGSZYKLUS
+
+relationship 24736dc2-3dc1-604e-13b8-2a05efdc8936
+	fromColumn: FCT_Medikation.PERSONEN_ID
+	toColumn: DIM_Person.PERSONEN_ID
+
+relationship 684a9103-059e-16c5-e541-6dfb9b77eec6
+	fromColumn: FCT_Medikation.ARZNEIMITTEL_ID
+	toColumn: DIM_Arzneimittel.ARZNEIMITTEL_ID
+
+relationship 4dfd876a-c251-e2a0-8717-4e1a7ac0322e
+	fromColumn: FCT_Medikation.ERHEBUNGSZYKLUS
+	toColumn: DIM_Zeitraum.ERHEBUNGSZYKLUS
+

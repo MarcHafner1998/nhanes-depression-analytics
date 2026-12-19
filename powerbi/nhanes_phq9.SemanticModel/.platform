@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "nhanes_phq9"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "27063460-295a-4398-a409-2e874b72374e"
+  }
+}

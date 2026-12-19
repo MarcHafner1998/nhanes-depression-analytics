@@ -1,0 +1,23 @@
+model Model
+	culture: de-DE
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: de-DE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DIM_Zeitraum","DIM_Arzneimittel","DIM_Person","FCT_Medikation","FCT_Screening"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DIM_Zeitraum
+ref table DIM_Arzneimittel
+ref table DIM_Person
+ref table FCT_Medikation
+ref table FCT_Screening
+
+ref cultureInfo de-DE
+
