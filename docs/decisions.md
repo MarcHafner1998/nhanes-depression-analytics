@@ -35,7 +35,7 @@ Die wichtigsten Entscheidungen im Projekt und warum sie so getroffen wurden.
 | Entscheidung | Begründung |
 |---|---|
 | **Grundgesamtheit:** 18+, Zyklen 4–10, untersucht | nur dort wurde der PHQ-9 erhoben |
-| **Depressive Symptome ab PHQ-9-Score 10** | üblicher Grenzwert mit guter Trefferquote (Kroenke et al. 2001) |
+| **Klinisch relevante Symptomatik ab PHQ-9-Score 10** | üblicher Grenzwert mit guter Trefferquote (Kroenke et al. 2001). Bewusst nicht „Depression“: Der PHQ-9 ist ein Screening, keine ärztliche Diagnose |
 | **Score nur bei vollständigem PHQ-9** | Teilsummen wären nicht vergleichbar |
 | **Gewicht = Untersuchungsgewicht / 7** | NHANES-Vorgabe für das Zusammenfassen mehrerer Zyklen |
 | **Antidepressiva = Multum-Klasse 249** ohne Selegilin und Serotonin | Selegilin wird vor allem gegen Parkinson eingesetzt, Serotonin ist ein Nahrungsergänzungsmittel |
@@ -45,7 +45,7 @@ Die wichtigsten Entscheidungen im Projekt und warum sie so getroffen wurden.
 | Entscheidung | Begründung | Verworfene Alternative |
 |---|---|---|
 | **Sternschema** mit einer breiten `dim_person` | einfach für Power BI und für Analysen in Python | Schneeflocke mit mehreren Themen-Dimensionen je Person |
-| PHQ-Schweregrad und Antidepressiva in `dim_person` | filtern so beide Faktentabellen ohne bidirektionale Beziehungen | Kategorien in den Faktentabellen |
+| Symptomschwere und Versorgung in `dim_person` | filtern so beide Faktentabellen ohne bidirektionale Beziehungen | Kategorien in den Faktentabellen |
 | Lesbare Kategorien per `CASE` in dbt, mit Sortierspalte | nachvollziehbar, getestet, in Power BI richtig sortiert | Übersetzung über die NHANES-Dictionaries |
 | Tests nur für Schlüssel, Beziehungen und feste Kategorien | deckt die häufigsten Fehler ab, bleibt wartbar | umfangreiche Tests auf jede Spalte |
 

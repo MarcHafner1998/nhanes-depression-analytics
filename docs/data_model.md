@@ -44,7 +44,7 @@ bzw. „Nicht erhoben“), damit die Antwortquote sichtbar bleibt.
 |---|---|
 | Schlüssel | `personen_id`, `erhebungszyklus` |
 | Stichprobe | `gewicht_phq`, `psu`, `stichprobenschicht` |
-| PHQ-9 | `phq_score`, `phq_vollstaendig`, `depression_ja`, `suizidgedanken_ja`, `phq_beeintraechtigung_alltag`, 9 Einzelfragen |
+| PHQ-9 | `phq_score`, `phq_vollstaendig`, `klinisch_relevant_ja`, `suizidgedanken_ja`, `phq_beeintraechtigung_alltag`, 9 Einzelfragen |
 | Schlaf und Aktivität | `schlafdauer_stunden`, `aktivitaet_minuten_woche`, `sitzen_minuten_pro_tag` |
 | Körper | `bmi`, `bauchumfang_cm`, `blutdruck_sys`, `blutdruck_dia` |
 | Labor | `hba1c`, `cholesterin_gesamt`, `cholesterin_hdl`, `crp`, `crp_hochsensitiv`, `vitamin_d`, `tsh` |
@@ -69,8 +69,9 @@ fachliche Reihenfolge in Power BI.
 | Demografie | Geschlecht, Alter, Altersgruppe, ethnische Gruppe, Familienstand |
 | Sozialer Status | Bildung, Einkommensgruppe, Beschäftigungsstatus, erwerbstätig, krankenversichert |
 | Lebensstil | Raucherstatus, Aktivitätsniveau, WHO-Empfehlung erfüllt, Schlafdauer-Gruppe |
-| Körperliche Gesundheit | Gesundheitszustand, BMI-Kategorie, Blutdruck erhöht, Diabetes, Bluthochdruck, Anzahl chronischer Erkrankungen |
-| Psychische Gesundheit | PHQ-Schweregrad, depressive Symptome, nimmt Antidepressiva, Kontakt zu psychischer Fachkraft |
+| Körperliche Gesundheit | Gesundheitszustand, BMI-Kategorie, Blutdruck erhöht, Diabetes, Bluthochdruck, chronische Erkrankungen (Anzahl und Gruppe) |
+| Psychische Gesundheit | Symptomschwere (PHQ-9), klinisch relevante Symptomatik |
+| Versorgung | nimmt Antidepressiva, Kontakt zu psychischer Fachkraft, Versorgung (keine / nur Antidepressiva / nur Fachkraft / beides) |
 
 ### `dim_drug`
 
@@ -86,7 +87,7 @@ Zeitraum je Zyklus (z. B. „2005-2006“) und welche Themen erhoben wurden.
 | Entscheidung | Grund |
 |---|---|
 | Zahlen in den Fakten, Kategorien in den Dimensionen | klare Trennung: gerechnet wird mit Fakten, gefiltert mit Dimensionen |
-| PHQ-Schweregrad und Antidepressiva in `dim_person` | filtern so auch `fct_medication`, ohne bidirektionale Beziehungen |
+| Symptomschwere und Versorgung in `dim_person` | filtern so auch `fct_medication`, ohne bidirektionale Beziehungen |
 | Eine breite `dim_person` statt mehrerer Themen-Dimensionen | echtes Sternschema statt Schneeflocke; einfacher in Power BI |
 | Lesbare Texte per `CASE` in dbt | nachvollziehbar und getestet; die NHANES-Dictionaries bleiben Nachschlagewerk |
 

@@ -19,10 +19,13 @@ Dieses Projekt untersucht das **PHQ-9-Depressionsscreening** der US-Gesundheitss
 
 ## Fragestellungen
 
-1. Wie häufig sind depressive Symptome (PHQ-9 ≥ 10), und wie hat sich das 2005–2018 entwickelt?
+1. Wie häufig ist eine klinisch relevante depressive Symptomatik (PHQ-9 ≥ 10), und wie hat sich das 2005–2018 entwickelt?
 2. Welche Unterschiede zeigen sich nach Alter, Geschlecht, Einkommen, Bildung und Lebensstil?
-3. Lässt sich ein auffälliges Screening aus soziodemografischen und gesundheitlichen Merkmalen vorhersagen?
-4. Gibt es typische Gruppen (Cluster) mit ähnlichem Gesundheits- und Lebensstilprofil?
+3. Wie gut werden Personen mit klinisch relevanter Symptomatik versorgt (Antidepressiva, Kontakt zu Fachkräften)?
+4. Lässt sich ein auffälliges Screening aus soziodemografischen und gesundheitlichen Merkmalen vorhersagen?
+5. Gibt es typische Gruppen (Cluster) mit ähnlichem Gesundheits- und Lebensstilprofil?
+
+Der PHQ-9 ist ein Screening-Fragebogen und ersetzt keine ärztliche Diagnose.
 
 
 ## Architektur
