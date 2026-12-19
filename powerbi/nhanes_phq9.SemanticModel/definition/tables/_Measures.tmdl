@@ -1,0 +1,166 @@
+table _Measures
+	lineageTag: 6ec181e0-f2e0-4b4a-a251-ad26a5558004
+
+	measure 'Personen (Stichprobe)' =
+			
+			CALCULATE (
+			    COUNTROWS ( FCT_Screening ),
+			    FCT_Screening[PHQ_VOLLSTAENDIG] = TRUE ()
+			)
+		formatString: #,0
+		displayFolder: Stichprobe
+		lineageTag: 7093d102-c0df-4caa-ad30-0767945cd786
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'Bevölkerung (hochgerechnet)' =
+			
+			CALCULATE (
+			    SUM ( FCT_Screening[GEWICHT_PHQ] ),
+			    FCT_Screening[PHQ_VOLLSTAENDIG] = TRUE ()
+			)
+		formatString: #,0
+		displayFolder: Stichprobe
+		lineageTag: 0785f129-0478-43f4-823d-3143f002102a
+
+	measure 'Anteil klinisch relevant' =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[PHQ_VOLLSTAENDIG] )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * FCT_Screening[KLINISCH_RELEVANT_JA] ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: PHQ-9
+		lineageTag: fafa28cd-ef17-465d-92df-767e1ed3f7c1
+
+	measure 'Klinisch relevant (hochgerechnet)' =
+			
+			SUMX (
+			    FILTER ( FCT_Screening, FCT_Screening[PHQ_VOLLSTAENDIG] ),
+			    FCT_Screening[GEWICHT_PHQ] * FCT_Screening[KLINISCH_RELEVANT_JA]
+			)
+		formatString: #,0
+		displayFolder: PHQ-9
+		lineageTag: 02a8409f-b845-405c-8e93-443c9ee0c472
+
+	measure 'Anteil schwere Symptomatik' =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[PHQ_VOLLSTAENDIG] )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * IF ( FCT_Screening[PHQ_SCORE] >= 20, 1, 0 ) ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: PHQ-9
+		lineageTag: 69b26a77-07b9-4f01-b64f-c25f6c4bf5a7
+
+	measure 'PHQ-9 Score Ø' =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[PHQ_VOLLSTAENDIG] )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * FCT_Screening[PHQ_SCORE] ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0
+		displayFolder: PHQ-9
+		lineageTag: 0882485a-fe50-4059-b759-d0beb7655550
+
+	measure 'Anteil Suizidgedanken' =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[PHQ_VOLLSTAENDIG] )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * FCT_Screening[SUIZIDGEDANKEN_JA] ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: PHQ-9
+		lineageTag: 14ef3a26-d299-4e91-a7be-a6f508f6291e
+
+	measure 'Anteil klinisch relevant (Vergleich)' =
+			
+			CALCULATE ( [Anteil klinisch relevant], ALLSELECTED ( DIM_Person ) )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: PHQ-9
+		lineageTag: 91a014f8-d671-4fe2-a892-4f2a4e633069
+
+	measure Behandlungsquote =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[KLINISCH_RELEVANT_JA] = 1 )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * IF ( RELATED ( DIM_Person[Versorgung] ) <> "Keine", 1, 0 ) ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Versorgung
+		lineageTag: 2a139c2e-5cdf-487f-bf27-e4cf4d99f80d
+
+	measure 'Anteil mit Antidepressiva' =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[KLINISCH_RELEVANT_JA] = 1 )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * IF ( RELATED ( DIM_Person[Nimmt Antidepressiva] ), 1, 0 ) ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Versorgung
+		lineageTag: d52b87ff-3e94-4120-a723-636825621b66
+
+	measure 'Anteil mit Fachkraftkontakt' =
+			
+			VAR basis = FILTER ( FCT_Screening, FCT_Screening[KLINISCH_RELEVANT_JA] = 1 )
+			RETURN
+			    DIVIDE (
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] * IF ( RELATED ( DIM_Person[Kontakt psychische Fachkraft] ), 1, 0 ) ),
+			        SUMX ( basis, FCT_Screening[GEWICHT_PHQ] )
+			    )
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Versorgung
+		lineageTag: b5d7268d-17e6-4ead-9274-8d42851868d0
+
+	measure 'Verordnungen Antidepressiva' =
+			
+			CALCULATE (
+			    COUNTROWS ( FCT_Medikation ),
+			    FCT_Medikation[IST_ANTIDEPRESSIVUM] = TRUE ()
+			)
+		formatString: 0
+		displayFolder: Medikation
+		lineageTag: f821ae88-c537-4ce8-9195-6cd020875436
+
+	measure 'Anteil an Verordnungen' =
+			
+			DIVIDE (
+			    [Verordnungen Antidepressiva],
+			    CALCULATE ( [Verordnungen Antidepressiva], ALLSELECTED ( DIM_Arzneimittel ) )
+			)
+		formatString: 0.0\ %;-0.0\ %;0.0\ %
+		displayFolder: Medikation
+		lineageTag: a41ab655-5a88-4fc1-8462-0ffe1513c098
+		dataCategory: Uncategorized
+
+	column Spalte1
+		dataType: string
+		isHidden
+		lineageTag: a81cbea3-5460-4f36-aa2a-242fc11f1763
+		summarizeBy: none
+		sourceColumn: Spalte1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Quelle = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Spalte1 = _t])
+				in
+				  Quelle
+

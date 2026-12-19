@@ -4,14 +4,14 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 1086.429632627774,
         "y": 0
       },
       "nodes": [
         {
           "location": {
             "x": 419.09917283620985,
-            "y": 20
+            "y": 25
           },
           "nodeIndex": "DIM_Zeitraum",
           "nodeLineageTag": "547aa165-b475-466a-ba71-6e55a7e4b74a",
@@ -24,7 +24,7 @@
         {
           "location": {
             "x": 966.52880546398387,
-            "y": 4
+            "y": 9
           },
           "nodeIndex": "DIM_Arzneimittel",
           "nodeLineageTag": "8af1835e-6372-4f94-a28f-6493ec7d936c",
@@ -37,7 +37,7 @@
         {
           "location": {
             "x": 694.59889127994654,
-            "y": 4.4142176314454673
+            "y": 9.4142176314454673
           },
           "nodeIndex": "DIM_Person",
           "nodeLineageTag": "5bc3ff2c-3696-43f7-9a1d-4c0f2b33a2ad",
@@ -50,7 +50,7 @@
         {
           "location": {
             "x": 802.17804505017079,
-            "y": 400
+            "y": 405
           },
           "nodeIndex": "FCT_Medikation",
           "nodeLineageTag": "bb2c05ad-4d82-47fb-bed5-86191cd2c1bd",
@@ -63,12 +63,25 @@
         {
           "location": {
             "x": 519,
-            "y": 399.75541896191066
+            "y": 404.75541896191066
           },
           "nodeIndex": "FCT_Screening",
           "nodeLineageTag": "63a765ed-8d62-4297-b166-85456b71aaf1",
           "size": {
             "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1273.429632627774,
+            "y": 238.87770948095533
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "6ec181e0-f2e0-4b4a-a251-ad26a5558004",
+          "size": {
+            "height": 104,
             "width": 234
           },
           "zIndex": 0
